@@ -2,12 +2,14 @@ package sozluk.ruhi.business.abstracts;
 
 import java.util.List;
 
+import sozluk.ruhi.business.requests.CreateUserRequest;
+import sozluk.ruhi.business.responses.AllUsersResponse;
 import sozluk.ruhi.entities.concretes.User;
-import sozluk.ruhi.entities.concretes.dtos.UserFullNameDto;
 
 public interface UserService {
 
-	public List<User> getAll();
-
-	List<UserFullNameDto> getByAllFullName();
+	public List<AllUsersResponse> getAll();
+	
+	User add(CreateUserRequest userRequest);
+	
 }

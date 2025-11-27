@@ -4,21 +4,21 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import sozluk.ruhi.business.abstracts.ProfilService;
+import sozluk.ruhi.business.abstracts.ProfileService;
 
 @RestController
-@RequestMapping("/api/profil")
-public class ProfilController {
+@RequestMapping("/api/profile")
+public class ProfileController {
 	
-	ProfilService profilService;
+	ProfileService profileService;
 	
 	@Autowired
-	ProfilController(ProfilService profilService){
-		this.profilService= profilService;
+	ProfileController(ProfileService profileService){
+		this.profileService= profileService;
 	}
 	
 	/*@GetMapping("getAll")
-	public List<Profil> getAll(){
+	public List<Profile> getAll(){
 		return this.profilService.getAll();
 	}*/
 

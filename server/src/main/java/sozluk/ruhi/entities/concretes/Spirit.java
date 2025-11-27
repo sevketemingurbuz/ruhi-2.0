@@ -1,5 +1,7 @@
 package sozluk.ruhi.entities.concretes;
 
+import java.time.LocalDateTime;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -22,10 +24,13 @@ public class Spirit {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name= "id")
-	private long id;
+	private Long id;
 	
 	@Column(name= "content")
 	private String content;
+	
+	@Column(name= "is_lead")
+	private boolean isLead;
 	
 	@ManyToOne
 	@JoinColumn(name = "discussion_id")
@@ -35,5 +40,7 @@ public class Spirit {
 	@JoinColumn(name= "user_id")
 	private User user;
 	
+	@Column(name= "created_at")
+	private LocalDateTime createdAt = LocalDateTime.now();
 
 }

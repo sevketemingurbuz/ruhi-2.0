@@ -1,7 +1,9 @@
 package sozluk.ruhi.entities.concretes;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -28,34 +30,28 @@ public class User {
 	
 	@Column(name= "user_name")
 	private String userName;
-	
-	@Column(name= "name") //kaldırılcak
-	private String name;
-	
-	@Column(name= "last_name") //kaldırılcak
-	private String lastName;
-	
+
 	@Column(name= "email")
 	private String email;
 	
 	@Column(name= "password")
 	private String password;
-	
-	@Column(name= "bio")
-	private String bio;
-	
+
 	@Column(name= "role")
-	private String role;
+	private Role role;
 	
 	@Column(name= "is_active")
 	private boolean isActive;
 	
-	@OneToOne(mappedBy = "user")
-	private Profil profil;
+	@OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+	private Profile profile;
 	
 	@OneToMany(mappedBy = "user")
-	private List<Discussion> discussions;
+	private List<Discussion> discussions;    
 	
 	@OneToMany(mappedBy = "user")
 	private List<Spirit> spirits;
+	
+	@Column(name= "created_at")
+	private LocalDateTime releaseDateTime = LocalDateTime.now();
 }

@@ -1,6 +1,5 @@
-package sozluk.ruhi.entities.concretes.dtos;
+package sozluk.ruhi.entities.concretes;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -12,18 +11,14 @@ import lombok.NoArgsConstructor;
 
 @Data
 @Entity
-@Table(name= "tests")
+@Table(name= "messages")
 @AllArgsConstructor
 @NoArgsConstructor
-public class Test {
-	
+public class Message {
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name= "id")
 	private int id;
 	
-	@Column(name= "test")
-	private String test;
-	 
-
+	private String text;
 }

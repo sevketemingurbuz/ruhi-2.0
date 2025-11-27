@@ -17,21 +17,27 @@ import lombok.NoArgsConstructor;
 
 @Data
 @Entity
-@Table(name= "profils")
+@Table(name= "profiles")
 @AllArgsConstructor
 @NoArgsConstructor
-public class Profil {
+public class Profile {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name=" id")
+	@Column(name="id")
 	private int id;
 	
-	@Column(name= "full_name") //kaldırılcak
-	private String fullName;
+	@Column(name= "name")
+	private String name;
+	
+	@Column(name= "bio")
+	private String bio;
 	
 	@Column(name= "gender")
 	private String gender;
+	
+	@Column(name= "rank")
+	private String rank;
 	
 	@Column(name= "image_url")
 	private String imageUrl;
@@ -40,8 +46,8 @@ public class Profil {
 	@JoinColumn(name= "user_id")
 	private User user;
 	
-	@OneToMany(mappedBy = "profil")
-	private List<Post> posts;
+	@OneToMany(mappedBy = "profile")
+	private List<Article> articles;
 	
 
 }

@@ -32,7 +32,7 @@ public class DiscussionCondition {
 	
 	@ManyToOne
 	@JoinColumn(name= "condition_id")
-	private Condition condition;
+	private Condition condition; //6.55-8.58 => 2.03 14.05-16.15 ==>   4.13
 	
 	//@Column(name= "created_at")
 	//private LocalDateTime createdAt;

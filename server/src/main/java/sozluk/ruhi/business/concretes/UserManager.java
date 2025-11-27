@@ -1,55 +1,53 @@
 package sozluk.ruhi.business.concretes;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import sozluk.ruhi.business.abstracts.UserService;
+import sozluk.ruhi.business.requests.CreateUserRequest;
+import sozluk.ruhi.business.responses.AllUsersResponse;
 import sozluk.ruhi.dataAccess.abstracts.UserDao;
-import sozluk.ruhi.entities.concretes.Post;
-import sozluk.ruhi.entities.concretes.Profil;
 import sozluk.ruhi.entities.concretes.User;
-import sozluk.ruhi.entities.concretes.dtos.UserFullNameDto;
 
 @Service
 public class UserManager implements UserService{
 	
-	UserDao userDao;
-	List<User> users;
-	List<UserFullNameDto> usersFullNameDto;
-	
+	private final UserDao userDao;
 	
 	@Autowired
-	public UserManager(UserDao userDao, List<User> users, List<UserFullNameDto> usersFullNameDto) {
+	public UserManager(UserDao userDao) {
 		this.userDao= userDao;
-		this.usersFullNameDto= usersFullNameDto;
-		this.users= users;
 	}
 	
 	@Override
-	public List<User> getAll(){
-		return this.userDao.findAll();
-	}
-	
-	@Override
-	public List<UserFullNameDto> getByAllFullName(){
-		users= userDao.findAll();
-		UserFullNameDto userFullNameDto = new UserFullNameDto() ;
-		for(User user : users) {
-			
-			Profil profil= user.getProfil();
-			List<Post> posts = profil.getPosts();
-			userFullNameDto.setFullName(user.getName() + " " + user.getLastName());
-			for (Post post : posts) {
-				userFullNameDto.setTitle(post.getTitle());
-				userFullNameDto.setContent(post.getContent());
-			}
-			usersFullNameDto.add(userFullNameDto);
+	public List<AllUsersResponse> getAll(){
+		List<User> users = this.userDao.findAll();
+		List<AllUsersResponse> usersResponses = new ArrayList<AllUsersResponse>();  
+		for(User user: users) {
+			AllUsersResponse userResponseItem = new AllUsersResponse();
+			userResponseItem.setId(user.getId());
+			userResponseItem.setUserName(user.getUserName());
+			userResponseItem.setEmail(user.getEmail());
+			usersResponses.add(userResponseItem);
 		}
+		return usersResponses;
+	}
+	
+	@Override
+	public User add(CreateUserRequest userRequest) {
+		User user = new User();
+		user.setUserName(userRequest.getUserName());
+		user.setEmail(userRequest.getEmail());
+		user.setPassword(userRequest.getPassword());
+		user.setActive(true);
 		
-		return usersFullNameDto;
-
+		userDao.save(user);
+		
+		return user;
+		
 	}
 
 }

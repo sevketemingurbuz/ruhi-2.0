@@ -1,7 +1,10 @@
 package sozluk.ruhi.entities.concretes;
 
+import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -34,8 +37,8 @@ public class Discussion {
 	@OneToMany(mappedBy = "discussion") //many-to-many condition
 	private List<DiscussionCondition> discussionConditions;
 	
-	@OneToMany(mappedBy = "discussion")
-	private List<Spirit> spirits;
+	@OneToMany(mappedBy = "discussion", cascade = CascadeType.ALL)
+	private List<Spirit> spirits = new ArrayList<Spirit>();
 	
 	@OneToOne
 	@JoinColumn(name= "lead_spirit_id")
@@ -44,5 +47,8 @@ public class Discussion {
 	@ManyToOne
 	@JoinColumn(name = "user_id")
 	private User user;
+	
+	@Column(name= "created_at")
+	private LocalDateTime releaseDateTime = LocalDateTime.now();
 	
 }
